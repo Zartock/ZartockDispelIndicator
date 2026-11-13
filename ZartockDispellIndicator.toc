@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: Zartock Dispell Indicator
+## Notes: A thicker, brighter, animated dispel highlight for the default party and raid frames.
+## Version: 0.4.0
+## SavedVariables: ZartockDispellIndicatorDB
+
+Core.lua
+Config.lua
