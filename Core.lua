@@ -1,4 +1,4 @@
--- Zartock Dispell Indicator
+-- Zartock Dispel Indicator
 --
 -- Draws a thick, coloured highlight over the default party and raid frames
 -- while the unit has a dispellable debuff. Its border and glow can pulse, or
@@ -46,7 +46,7 @@ local FILTERS = {
     all  = "HARMFUL|DISPELLABLE", -- harmful auras anyone could dispel
 };
 
-local SLOT_KEY = "ZartockDispell";
+local SLOT_KEY = "ZartockDispel";
 local WHITE = "Interface\\Buttons\\WHITE8X8";
 
 -- A white blob whose opacity falls off from the centre. Each glow piece shows
@@ -96,7 +96,7 @@ local db;
 local containers = setmetatable({}, { __mode = "k" }); -- [CompactUnitFrame] = AuraContainer
 
 function ns.Print(msg)
-    DEFAULT_CHAT_FRAME:AddMessage("|cff33aaffZartock Dispell Indicator:|r " .. msg);
+    DEFAULT_CHAT_FRAME:AddMessage("|cff33aaffZartock Dispel Indicator:|r " .. msg);
 end
 
 --------------------------------------------------------------------------------
@@ -560,9 +560,9 @@ end
 -- Slash command
 --------------------------------------------------------------------------------
 
-SLASH_ZARTOCKDISPELLINDICATOR1 = "/zdi";
-SLASH_ZARTOCKDISPELLINDICATOR2 = "/zartockdispellindicator";
-SlashCmdList["ZARTOCKDISPELLINDICATOR"] = function()
+SLASH_ZARTOCKDISPELINDICATOR1 = "/zdi";
+SLASH_ZARTOCKDISPELINDICATOR2 = "/zartockdispelindicator";
+SlashCmdList["ZARTOCKDISPELINDICATOR"] = function()
     if db then
         ns.ToggleConfig();
     end
@@ -591,8 +591,8 @@ events:SetScript("OnEvent", function(_, event, arg1)
             return;
         end
 
-        ZartockDispellIndicatorDB = ZartockDispellIndicatorDB or {};
-        db = ZartockDispellIndicatorDB;
+        ZartockDispelIndicatorDB = ZartockDispelIndicatorDB or {};
+        db = ZartockDispelIndicatorDB;
         db.palette = nil; -- replaced by per-type colours in 0.2.0
         db.rippleSize = nil; -- from an early version of the ripple
         CopyDefaultsInto(db, false);

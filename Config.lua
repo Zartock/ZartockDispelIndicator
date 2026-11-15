@@ -266,7 +266,7 @@ end
 local function CreateWindow()
     local db = ns.GetSettings();
 
-    local frame = CreateFrame("Frame", "ZartockDispellIndicatorConfig", UIParent, "BackdropTemplate");
+    local frame = CreateFrame("Frame", "ZartockDispelIndicatorConfig", UIParent, "BackdropTemplate");
     frame:SetWidth(WINDOW_WIDTH);
     frame:SetPoint("CENTER");
     frame:SetFrameStrata("DIALOG");
@@ -287,11 +287,11 @@ local function CreateWindow()
     frame:SetScript("OnDragStop", frame.StopMovingOrSizing);
 
     -- Lets Escape close the window.
-    table.insert(UISpecialFrames, "ZartockDispellIndicatorConfig");
+    table.insert(UISpecialFrames, "ZartockDispelIndicatorConfig");
 
     local title = frame:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge");
     title:SetPoint("TOP", 0, -14);
-    title:SetText("Zartock Dispell Indicator");
+    title:SetText("Zartock Dispel Indicator");
 
     local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton");
     close:SetPoint("TOPRIGHT", -2, -2);
