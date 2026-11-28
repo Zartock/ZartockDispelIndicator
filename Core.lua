@@ -29,6 +29,8 @@ ns.DEFAULTS = {
     glowSize = 10,          -- how far the soft glow reaches outside the frame, in pixels (0 = off)
     glowAlpha = 0.8,        -- opacity of the glow
     show = "mine",          -- "mine" = debuffs I can dispel, "all" = any dispellable debuff
+    abolishIcon = true,     -- show an icon while Abolish Disease / Abolish Poison is on the unit
+    abolishIconSize = 16,   -- size of that icon in pixels
 
     -- Brighter than the stock debuff colours, which are hard to tell apart on
     -- dark health bars (stock Disease is brown, stock Poison is dark green).
@@ -47,6 +49,18 @@ local FILTERS = {
 };
 
 local SLOT_KEY = "ZartockDispel";
+local ABOLISH_SLOT_KEY = "ZartockAbolish";
+
+-- Buffs that remove a debuff now and more over time, so a manual dispel may
+-- not be needed while one of them is on the unit. Matching buffs by spell ID
+-- is allowed on group members even while auras are secret.
+local ABOLISH_SPELL_IDS = {
+    [552] = true,  -- Abolish Disease (priest)
+    [2893] = true, -- Abolish Poison (druid)
+};
+
+-- Inset of the Abolish icon from the frame's top-right corner.
+local ABOLISH_ICON_INSET = 2;
 local WHITE = "Interface\\Buttons\\WHITE8X8";
 
 -- A white blob whose opacity falls off from the centre. Each glow piece shows
@@ -473,6 +487,34 @@ local function InitializeSlotButton(button, container)
     end
 end
 
+-- A small spell icon in the frame's top-right corner, with a clock swipe for
+-- the time the buff has left. The game fills in the icon and the duration.
+local function InitializeAbolishButton(button, container)
+    button:ClearAllPoints();
+    button:SetPoint("TOPRIGHT", container, "TOPRIGHT", -ABOLISH_ICON_INSET, -ABOLISH_ICON_INSET);
+    button:SetSize(db.abolishIconSize, db.abolishIconSize);
+
+    -- Above the dispel highlight, so the icon stays readable on top of it.
+    button:SetFrameLevel(container:GetFrameLevel() + 10);
+
+    local edge = button:CreateTexture(nil, "BACKGROUND");
+    edge:SetAllPoints(button);
+    edge:SetColorTexture(0, 0, 0, 1);
+
+    local icon = button:CreateTexture(nil, "ARTWORK");
+    icon:SetPoint("TOPLEFT", 1, -1);
+    icon:SetPoint("BOTTOMRIGHT", -1, 1);
+    icon:SetTexCoord(0.08, 0.92, 0.08, 0.92); -- trim the icon's built-in border
+    button:SetIcon(icon);
+
+    local cooldown = CreateFrame("Cooldown", nil, button, "CooldownFrameTemplate");
+    cooldown:SetAllPoints(icon);
+    cooldown:SetReverse(true); -- the bright part shrinks as the buff runs out
+    cooldown:SetDrawEdge(false);
+    cooldown:SetHideCountdownNumbers(true); -- too small to read
+    button:SetDurationCooldown(cooldown);
+end
+
 local function CreateContainer(unitFrame)
     local container = CreateFrame("AuraContainer", nil, unitFrame, "CustomAuraContainerTemplate");
     container:SetAllPoints(unitFrame);
@@ -483,6 +525,15 @@ local function CreateContainer(unitFrame)
             InitializeSlotButton(button, container);
         end,
     });
+
+    if db.abolishIcon then
+        container:AddAuraSlot(ABOLISH_SLOT_KEY, "HELPFUL", {
+            candidateFilters = { includeSpellIDs = ABOLISH_SPELL_IDS },
+            initializeFrame = function(button)
+                InitializeAbolishButton(button, container);
+            end,
+        });
+    end
 
     return container;
 end

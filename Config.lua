@@ -421,6 +421,26 @@ local function CreateWindow()
     });
     y = y - 40;
 
+    CreateHeader(frame, "Abolish Disease / Abolish Poison", y);
+    y = y - 20;
+
+    CreateCheckbox(frame, y, {
+        label = "Show an icon while it is on the unit",
+        get = function() return db.abolishIcon; end,
+        set = function(checked) db.abolishIcon = checked; end,
+    });
+    y = y - 32;
+
+    CreateSlider(frame, y, {
+        column = 1,
+        label = "Icon size",
+        min = 8, max = 32, step = 1,
+        get = function() return db.abolishIconSize; end,
+        set = function(value) db.abolishIconSize = value; end,
+        format = function(value) return string.format("%d px", value); end,
+    });
+    y = y - 54;
+
     local note = frame:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall");
     note:SetPoint("TOPLEFT", PADDING, y);
     note:SetWidth(CONTENT_WIDTH);
